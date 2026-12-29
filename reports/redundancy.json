@@ -1,0 +1,213 @@
+{
+  "excluded_aggregates": {
+    "Family_Size": {
+      "components": [
+        "Kidhome",
+        "Teenhome",
+        "Marital_Status=Married/Together"
+      ],
+      "design_columns": 5,
+      "design_rank": 4,
+      "identity": "Family_Size = Kidhome + Teenhome + 1 + partner",
+      "max_residual": 0.0
+    },
+    "Total_Accepted_Campaigns": {
+      "components": [
+        "AcceptedCmp1",
+        "AcceptedCmp2",
+        "AcceptedCmp3",
+        "AcceptedCmp4",
+        "AcceptedCmp5"
+      ],
+      "design_columns": 7,
+      "design_rank": 6,
+      "identity": "Total_Accepted_Campaigns = sum(AcceptedCmp1, AcceptedCmp2, AcceptedCmp3, AcceptedCmp4, AcceptedCmp5)",
+      "max_residual": 0.0
+    },
+    "Total_Children": {
+      "components": [
+        "Kidhome",
+        "Teenhome"
+      ],
+      "design_columns": 4,
+      "design_rank": 3,
+      "identity": "Total_Children = sum(Kidhome, Teenhome)",
+      "max_residual": 0.0
+    },
+    "Total_Purchases": {
+      "components": [
+        "NumWebPurchases",
+        "NumCatalogPurchases",
+        "NumStorePurchases"
+      ],
+      "design_columns": 5,
+      "design_rank": 4,
+      "identity": "Total_Purchases = sum(NumWebPurchases, NumCatalogPurchases, NumStorePurchases)",
+      "max_residual": 0.0
+    },
+    "Total_Spending": {
+      "components": [
+        "MntWines",
+        "MntFruits",
+        "MntMeatProducts",
+        "MntFishProducts",
+        "MntSweetProducts",
+        "MntGoldProds"
+      ],
+      "design_columns": 8,
+      "design_rank": 7,
+      "identity": "Total_Spending = sum(MntWines, MntFruits, MntMeatProducts, MntFishProducts, MntSweetProducts, MntGoldProds)",
+      "max_residual": 0.0
+    }
+  },
+  "model_design": {
+    "condition_number": 445.7242512995437,
+    "encoded_features": 35,
+    "max_vif": 8.349205408182552,
+    "rank": 35,
+    "rank_with_intercept": 36,
+    "rows": 1786,
+    "vif": [
+      {
+        "feature": "education_basic",
+        "vif": 1.2542790876465197
+      },
+      {
+        "feature": "education_master",
+        "vif": 1.1748782811809553
+      },
+      {
+        "feature": "education_phd",
+        "vif": 1.3790568345391059
+      },
+      {
+        "feature": "education_undergraduate",
+        "vif": 1.143796351988622
+      },
+      {
+        "feature": "marital_status_together",
+        "vif": 1.2676596450440305
+      },
+      {
+        "feature": "marital_status_single",
+        "vif": 1.250686494420857
+      },
+      {
+        "feature": "marital_status_divorced",
+        "vif": 1.1638922072557984
+      },
+      {
+        "feature": "marital_status_widow",
+        "vif": 1.1080341706817107
+      },
+      {
+        "feature": "marital_status_unknown",
+        "vif": 1.0235291013441303
+      },
+      {
+        "feature": "income_log1p",
+        "vif": 4.626199411305838
+      },
+      {
+        "feature": "recency_days",
+        "vif": 1.0207053997348512
+      },
+      {
+        "feature": "spend_wines",
+        "vif": 8.349205408182552
+      },
+      {
+        "feature": "spend_fruits",
+        "vif": 2.862351867134945
+      },
+      {
+        "feature": "spend_meat_products",
+        "vif": 8.294163865870496
+      },
+      {
+        "feature": "spend_fish_products",
+        "vif": 2.849860395993148
+      },
+      {
+        "feature": "spend_sweet_products",
+        "vif": 2.719254745173491
+      },
+      {
+        "feature": "spend_gold_products",
+        "vif": 2.2438422202221155
+      },
+      {
+        "feature": "age_years",
+        "vif": 1.392594777140101
+      },
+      {
+        "feature": "customer_tenure_days",
+        "vif": 1.3260192465334912
+      },
+      {
+        "feature": "children_at_home",
+        "vif": 2.0650395828426014
+      },
+      {
+        "feature": "teenagers_at_home",
+        "vif": 1.89350901871213
+      },
+      {
+        "feature": "deals_purchases",
+        "vif": 1.7995249542088567
+      },
+      {
+        "feature": "web_purchases",
+        "vif": 2.54926243226313
+      },
+      {
+        "feature": "catalog_purchases",
+        "vif": 2.7324623644691624
+      },
+      {
+        "feature": "store_purchases",
+        "vif": 2.7049059976263132
+      },
+      {
+        "feature": "web_visits_month",
+        "vif": 3.1781735116364165
+      },
+      {
+        "feature": "accepted_campaign_1",
+        "vif": 1.3528607295866697
+      },
+      {
+        "feature": "accepted_campaign_2",
+        "vif": 1.1746152464750728
+      },
+      {
+        "feature": "accepted_campaign_3",
+        "vif": 1.149894221529824
+      },
+      {
+        "feature": "accepted_campaign_4",
+        "vif": 1.3765041316174709
+      },
+      {
+        "feature": "accepted_campaign_5",
+        "vif": 1.4910483286025409
+      },
+      {
+        "feature": "complaint_flag",
+        "vif": 1.0117387358125223
+      },
+      {
+        "feature": "income_missing",
+        "vif": 1.0182513256845633
+      },
+      {
+        "feature": "age_anomaly",
+        "vif": 1.073082501638623
+      },
+      {
+        "feature": "income_anomaly",
+        "vif": 1.1120759178140533
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+2026-12-26 21:58:13,632 INFO Split: {'train_rows': 1786, 'test_rows': 454, 'train_positives': 269, 'test_positives': 65, 'train_groups': 1631, 'test_groups': 408, 'overlap_groups': 0}
+2026-12-26 21:58:25,741 INFO Evaluating 225 nested outer folds across 15 candidates
+2026-12-26 22:07:12,189 INFO Selected logistic / none; runner-up logistic / balanced
+2026-12-26 22:07:43,177 INFO Wrote reports to reports and model to models/model.joblib

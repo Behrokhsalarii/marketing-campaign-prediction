@@ -1,0 +1,9 @@
+issue,count,action
+Missing Income,24,Retain; fold-local median imputation plus missing indicator; compare drop vs impute.
+Junk Marital_Status,7,Map to Unknown; do not silently call them Single.
+Impossible birth years,3,Retain and flag Age_Anomaly; fixed AS_OF_DATE=2014-07-01.
+Income > 200000,1,"Retain, flag Income_Anomaly, log-transform and robust-scale."
+Education typo 2n Cycle,203,Map to Undergraduate; preserve other levels.
+Constant Z_CostContact/Z_Revenue,2,Exclude from features; use only as explicit scenario assumptions.
+Exact 28 non-ID duplicates,182,Retain rows; group by hash to prevent split leakage.
+Feature-identical conflicting labels,40,Merge 27-feature groups across labels; retain conflicting rows.

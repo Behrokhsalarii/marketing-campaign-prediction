@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONHASHSEED: 42
+      MPLCONFIGDIR: /tmp/mkt-mpl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: pip install -e . --no-deps
+      - run: python -c "from mkt.data import load_raw; load_raw('data/raw/marketing_campaign.csv', expected_hash='cd0affa36b1b981e80ba0e27767e9b3ab723f7a3dba948f722af81abc6b990ea')"
+      - run: rm -f data/raw/marketing_campaign.csv
+      - run: ruff check .
+      - run: mypy src/mkt
+      - run: pytest
+      - run: python scripts/make_fixture.py
+      - run: python -m mkt.train --config config/fixture.yaml
+      - run: jupyter nbconvert --to notebook --execute notebooks/01_eda.ipynb --output-dir /tmp/mkt-notebooks --output 01_eda_executed.ipynb --ExecutePreprocessor.timeout=300
+      - run: jupyter nbconvert --to notebook --execute notebooks/02_modeling.ipynb --output-dir /tmp/mkt-notebooks --output 02_modeling_executed.ipynb --ExecutePreprocessor.timeout=300
+      - run: python -m build --wheel

@@ -1,0 +1,36 @@
+{
+  "all_model_selection_on_train": true,
+  "conflicting_feature_groups": 19,
+  "cv_group_overlap": 0,
+  "feature_duplicate_groups": 193,
+  "fold_oof_rows_per_seed": 1786,
+  "group_key": "SHA-256 of 28 non-ID columns; identical 27-feature conflicts merged",
+  "group_overlap": 0,
+  "smotenc_categorical": [
+    "Education",
+    "Marital_Status",
+    "AcceptedCmp1",
+    "AcceptedCmp2",
+    "AcceptedCmp3",
+    "AcceptedCmp4",
+    "AcceptedCmp5",
+    "Complain",
+    "Kidhome",
+    "Teenhome",
+    "NumDealsPurchases",
+    "NumWebPurchases",
+    "NumCatalogPurchases",
+    "NumStorePurchases",
+    "NumWebVisitsMonth",
+    "Income_Missing",
+    "Age_Anomaly",
+    "Income_Anomaly"
+  ],
+  "smotenc_inside_pipeline": true,
+  "target_shuffle": {
+    "folds": 15,
+    "mean": 0.4705516323431492,
+    "std": 0.02794325596565507
+  },
+  "test_touched_once": true
+}

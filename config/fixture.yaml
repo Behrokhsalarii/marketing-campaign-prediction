@@ -1,0 +1,94 @@
+seed: 42
+python_hash_seed: 42
+as_of_date: '2014-07-01'
+run_label: synthetic_fixture
+mode: synthetic
+training_date: '2026-12-26'
+run_timestamp: '2026-12-26T21:34:38Z'
+
+data:
+  path: data/fixture/marketing_campaign.csv
+  separator: "\t"
+  expected_rows: 600
+  expected_positives: 90
+  sha256: null
+  source: SYNTHETIC schema-identical fixture; not real data
+  raw_committed: false
+
+split:
+  test_fraction: 0.20
+  tuning_fraction: 0.15
+  cv_folds: 2
+  cv_repeats: 2
+  cv_seeds: [42, 43]
+  tuning_folds: 2
+
+selection:
+  metric: average_precision
+  materiality_band: 0.005
+  tie_breakers: [oof_profit_per_1000, simplicity]
+
+imbalance:
+  strategies: [none, balanced, smotenc]
+  smotenc_ratio: 0.5
+  smotenc_k_neighbors: 5
+
+models:
+  logistic:
+    trials:
+      - {C: 0.1, max_iter: 500}
+      - {C: 1.0, max_iter: 500}
+  random_forest:
+    trials:
+      - {n_estimators: 20, max_depth: 5, min_samples_leaf: 3, max_features: sqrt}
+      - {n_estimators: 30, max_depth: 7, min_samples_leaf: 2, max_features: sqrt}
+  gradient_boosting:
+    trials:
+      - {n_estimators: 20, learning_rate: 0.08, max_depth: 2, min_samples_leaf: 5}
+      - {n_estimators: 30, learning_rate: 0.08, max_depth: 2, min_samples_leaf: 3}
+  xgboost:
+    trials:
+      - {n_estimators: 25, max_depth: 3, learning_rate: 0.08, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 1.0}
+      - {n_estimators: 35, max_depth: 4, learning_rate: 0.08, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 1.0}
+  lightgbm:
+    trials:
+      - {n_estimators: 25, num_leaves: 15, learning_rate: 0.08, min_child_samples: 10, subsample: 0.8, colsample_bytree: 0.8}
+      - {n_estimators: 35, num_leaves: 20, learning_rate: 0.08, min_child_samples: 10, subsample: 0.8, colsample_bytree: 0.8}
+
+training:
+  n_jobs: 2
+  tuning_strategy: none
+  search_n_iter: 2
+  bootstrap_resamples: 200
+  bootstrap_seed: 42
+  calibration_methods: [sigmoid, isotonic]
+  explain_max_positives: 50
+  explain_max_negatives: 100
+  explain_top_k: 50
+  permutation_repeats: 2
+  stability_seeds: [42, 43]
+  latency_repeats: 3
+  latency_rows: 600
+
+features:
+  income_transform: log1p
+  age_min_plausible: 18
+  age_max_plausible: 100
+  education_typo_mapping: {'2n Cycle': Undergraduate}
+  marital_junk: [Alone, Absurd, YOLO]
+  retain_components: true
+
+business:
+  currency: USD
+  currency_basis: explicit_scenario_assumption
+  contact_cost: 3.0
+  response_margin: 11.0
+  contact_budget_fraction: 0.20
+  precision_floor: 0.25
+  sensitivity_contact_cost: [1.0, 3.0, 5.0]
+  sensitivity_response_margin: [5.0, 11.0, 20.0]
+
+output:
+  reports_dir: reports/fixture
+  models_dir: models/fixture
+  render_readme: false

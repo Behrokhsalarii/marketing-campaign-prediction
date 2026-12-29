@@ -1,0 +1,5 @@
+# Preserve the exact CC0 file bytes/hash across platforms.
+data/raw/marketing_campaign.csv -text -diff
+# Preserve generated audit evidence and fixture bytes.
+data/fixture/marketing_campaign.csv -text -diff
+docs/audit/verbatim.log -text -diff

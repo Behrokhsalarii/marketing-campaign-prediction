@@ -1,0 +1,38 @@
+{
+  "best_f1": {
+    "accuracy": 0.8846584546472565,
+    "contact_rate": 0.15621500559910415,
+    "contacted": 279.0,
+    "f1": 0.624087591240876,
+    "fn": 98.0,
+    "fp": 108.0,
+    "precision": 0.6129032258064516,
+    "profit": 1044.0,
+    "profit_per_1000": 584.5464725643897,
+    "recall": 0.6356877323420075,
+    "threshold": 0.3161400144046959,
+    "tn": 1409.0,
+    "tp": 171.0
+  },
+  "budget_fraction": 0.2,
+  "cost": 3.0,
+  "margin": 11.0,
+  "oof": {
+    "accuracy": 0.8695408734602463,
+    "contact_rate": 0.19260918253079506,
+    "contacted": 344.0,
+    "f1": 0.6199021207177815,
+    "fn": 79.0,
+    "fp": 154.0,
+    "precision": 0.5523255813953488,
+    "profit": 1058.0,
+    "profit_per_1000": 592.3852183650616,
+    "recall": 0.7063197026022305,
+    "threshold": 0.23380109255642878,
+    "tn": 1363.0,
+    "tp": 190.0
+  },
+  "precision_floor": 0.25,
+  "rule": "maximize OOF profit subject to contact_rate <= budget and precision >= floor; ties: recall then lower threshold",
+  "threshold": 0.23380109255642878
+}

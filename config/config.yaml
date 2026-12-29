@@ -1,0 +1,94 @@
+seed: 42
+python_hash_seed: 42
+as_of_date: '2014-07-01'
+run_label: real_kaggle
+mode: real
+training_date: '2026-12-26'
+run_timestamp: '2026-12-26T21:34:38Z'
+
+data:
+  path: data/raw/marketing_campaign.csv
+  separator: "\t"
+  expected_rows: 2240
+  expected_positives: 334
+  sha256: cd0affa36b1b981e80ba0e27767e9b3ab723f7a3dba948f722af81abc6b990ea
+  source: Kaggle / Customer Personality Analysis / Akash Patel (CC0)
+  raw_committed: true
+
+split:
+  test_fraction: 0.20
+  tuning_fraction: 0.15
+  cv_folds: 5
+  cv_repeats: 3
+  cv_seeds: [42, 43, 44]
+  tuning_folds: 3
+
+selection:
+  metric: average_precision
+  materiality_band: 0.005
+  tie_breakers: [oof_profit_per_1000, simplicity]
+
+imbalance:
+  strategies: [none, balanced, smotenc]
+  smotenc_ratio: 0.5
+  smotenc_k_neighbors: 5
+
+models:
+  logistic:
+    trials:
+      - {C: 0.1, max_iter: 1000}
+      - {C: 1.0, max_iter: 1000}
+  random_forest:
+    trials:
+      - {n_estimators: 100, max_depth: 8, min_samples_leaf: 3, max_features: sqrt}
+      - {n_estimators: 150, max_depth: 12, min_samples_leaf: 2, max_features: sqrt}
+  gradient_boosting:
+    trials:
+      - {n_estimators: 100, learning_rate: 0.05, max_depth: 2, min_samples_leaf: 5}
+      - {n_estimators: 150, learning_rate: 0.05, max_depth: 3, min_samples_leaf: 3}
+  xgboost:
+    trials:
+      - {n_estimators: 150, max_depth: 3, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 1.0}
+      - {n_estimators: 200, max_depth: 4, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 1.0}
+  lightgbm:
+    trials:
+      - {n_estimators: 120, num_leaves: 15, learning_rate: 0.05, min_child_samples: 20, subsample: 0.8, colsample_bytree: 0.8}
+      - {n_estimators: 180, num_leaves: 31, learning_rate: 0.05, min_child_samples: 20, subsample: 0.8, colsample_bytree: 0.8}
+
+training:
+  n_jobs: 2
+  tuning_strategy: none
+  search_n_iter: 2
+  bootstrap_resamples: 1000
+  bootstrap_seed: 42
+  calibration_methods: [sigmoid, isotonic]
+  explain_max_positives: 100
+  explain_max_negatives: 200
+  explain_top_k: 100
+  permutation_repeats: 3
+  stability_seeds: [42, 43, 44, 45, 46]
+  latency_repeats: 5
+  latency_rows: 1000
+
+features:
+  income_transform: log1p
+  age_min_plausible: 18
+  age_max_plausible: 100
+  education_typo_mapping: {'2n Cycle': Undergraduate}
+  marital_junk: [Alone, Absurd, YOLO]
+  retain_components: true
+
+business:
+  currency: USD
+  currency_basis: explicit_scenario_assumption
+  contact_cost: 3.0
+  response_margin: 11.0
+  contact_budget_fraction: 0.20
+  precision_floor: 0.25
+  sensitivity_contact_cost: [1.0, 3.0, 5.0]
+  sensitivity_response_margin: [5.0, 11.0, 20.0]
+
+output:
+  reports_dir: reports
+  models_dir: models
+  render_readme: true

@@ -1,0 +1,8 @@
+{
+  "baseline_cv_roc_auc": 0.991,
+  "baseline_smote_after_positive": 1503.0,
+  "baseline_smote_before_positive": 266.0,
+  "baseline_test_roc_auc": 0.907,
+  "baseline_test_rows": 443.0,
+  "baseline_train_rows": 1769.0
+}

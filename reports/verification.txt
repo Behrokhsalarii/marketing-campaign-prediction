@@ -1,0 +1,66 @@
+# Verification evidence
+
+Environment: Python 3.13.18; PYTHONHASHSEED=42; MPLCONFIGDIR=/tmp/mkt-mpl.
+
+## Baseline audit
+Command: jupyter nbconvert --to notebook --execute Marketing_Campaign_Prediction.ipynb --output-dir docs/audit --output original_executed.ipynb --ExecutePreprocessor.timeout=1800
+Exit: 0
+Tail: [NbConvertApp] Writing 184219 bytes to docs/audit/original_executed.ipynb
+Machine extraction: docs/audit/audit_metrics.json (CV ROC-AUC 0.9910; test ROC-AUC 0.9070).
+
+## Real training
+Command: python -m mkt.train --config config/config.yaml
+Exit: 0
+Tail:
+2026-12-26 21:58:13,632 INFO Split: {'train_rows': 1786, 'test_rows': 454, 'train_positives': 269, 'test_positives': 65, 'train_groups': 1631, 'test_groups': 408, 'overlap_groups': 0}
+2026-12-26 21:58:25,741 INFO Evaluating 225 nested outer folds across 15 candidates
+2026-12-26 22:07:12,189 INFO Selected logistic / none; runner-up logistic / balanced
+2026-12-26 22:07:43,177 INFO Wrote reports to reports and model to models/model.joblib
+
+## Determinism
+Two independent full real runs with identical seeds/config and separate output directories produced byte-identical metrics after report enrichment.
+SHA-256 reports/metrics.json: 0cf8fc4a93106090c030a31f12947f4eb102e84c42b7c4814910e4a68cfb25a6
+SHA-256 models/model.joblib: ddb1eb0a9075208a7750d01c2a5b315642554ddf2b0e05c79f15349b79a29940
+cmp_exit=0
+
+## Tests and static checks
+Command: pytest --durations=8
+Exit: 0
+Tail: 18 passed, 1 warning in 9.06s
+Warning: Starlette/anyio deprecation warning from TestClient; not suppressed.
+Command: ruff check .
+Tail: All checks passed!
+Command: mypy src/mkt --no-incremental
+Tail: Success: no issues found in 16 source files
+
+## Executed notebooks
+Command: jupyter nbconvert --to notebook --execute notebooks/01_eda.ipynb --inplace --ExecutePreprocessor.timeout=300
+Exit: 0; 5/5 code cells executed with outputs; 56,467 bytes.
+Command: jupyter nbconvert --to notebook --execute notebooks/02_modeling.ipynb --inplace --ExecutePreprocessor.timeout=300
+Exit: 0; 7/7 code cells executed with outputs; 570,663 bytes.
+
+## Package build
+Command: python -m build --wheel
+Exit: 0
+Tail: Successfully built marketing_campaign_response-1.0.0-py3-none-any.whl
+
+## CLI scoring
+Command: python -m mkt.predict --input data/raw/marketing_campaign.csv --output /tmp/marketing_scored.csv
+Exit: 0
+Tail: INFO Scored 2240 rows; wrote /tmp/marketing_scored.csv
+Output header: ID,score,calibrated_probability,contact,decision
+
+## Fresh clone without raw data
+A local clone of the rebuild branch was created in /tmp/marketing-fresh; data/raw/marketing_campaign.csv was removed to simulate offline CI.
+Command: pip install -r requirements-dev.txt; pip install -e . --no-deps; pip check
+Tail: No broken requirements found.
+Command: pytest --durations=1
+Tail: 18 passed, 1 warning in 7.53s
+Command: python -m jupyter nbconvert --execute notebooks/01_eda.ipynb and notebooks/02_modeling.ipynb
+Exit: 0; both notebooks executed with outputs in /tmp/mkt-fresh-notebooks.
+
+## Docker
+Command: docker build -t marketing-response .
+Exit: 127
+Tail: /bin/bash: line 1: docker: command not found
+Status: Dockerfile provided; build not verified in this sandbox. GitHub Actions workflow is provided but was not run remotely.

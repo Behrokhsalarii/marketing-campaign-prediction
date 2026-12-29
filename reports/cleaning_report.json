@@ -1,0 +1,358 @@
+{
+  "all_non_id_duplicate_groups": 176,
+  "all_non_id_duplicate_rows": 358,
+  "all_non_id_extra_rows": 182,
+  "anomalies": [
+    {
+      "action": "Retain; fold-local median imputation plus missing indicator; compare drop vs impute.",
+      "count": 24,
+      "issue": "Missing Income"
+    },
+    {
+      "action": "Map to Unknown; do not silently call them Single.",
+      "count": 7,
+      "issue": "Junk Marital_Status"
+    },
+    {
+      "action": "Retain and flag Age_Anomaly; fixed AS_OF_DATE=2014-07-01.",
+      "count": 3,
+      "issue": "Impossible birth years"
+    },
+    {
+      "action": "Retain, flag Income_Anomaly, log-transform and robust-scale.",
+      "count": 1,
+      "issue": "Income > 200000"
+    },
+    {
+      "action": "Map to Undergraduate; preserve other levels.",
+      "count": 203,
+      "issue": "Education typo 2n Cycle"
+    },
+    {
+      "action": "Exclude from features; use only as explicit scenario assumptions.",
+      "count": 2,
+      "issue": "Constant Z_CostContact/Z_Revenue"
+    },
+    {
+      "action": "Retain rows; group by hash to prevent split leakage.",
+      "count": 182,
+      "issue": "Exact 28 non-ID duplicates"
+    },
+    {
+      "action": "Merge 27-feature groups across labels; retain conflicting rows.",
+      "count": 40,
+      "issue": "Feature-identical conflicting labels"
+    }
+  ],
+  "birth_max": 1996,
+  "birth_min": 1893,
+  "columns": 29,
+  "columns_table": [
+    {
+      "column": "ID",
+      "constant": false,
+      "distinct": 2240,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Year_Birth",
+      "constant": false,
+      "distinct": 59,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Education",
+      "constant": false,
+      "distinct": 5,
+      "dtype": "object",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Marital_Status",
+      "constant": false,
+      "distinct": 8,
+      "dtype": "object",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Income",
+      "constant": false,
+      "distinct": 1974,
+      "dtype": "float64",
+      "missing": 24,
+      "negative": 0
+    },
+    {
+      "column": "Kidhome",
+      "constant": false,
+      "distinct": 3,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Teenhome",
+      "constant": false,
+      "distinct": 3,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Dt_Customer",
+      "constant": false,
+      "distinct": 663,
+      "dtype": "object",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Recency",
+      "constant": false,
+      "distinct": 100,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "MntWines",
+      "constant": false,
+      "distinct": 776,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "MntFruits",
+      "constant": false,
+      "distinct": 158,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "MntMeatProducts",
+      "constant": false,
+      "distinct": 558,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "MntFishProducts",
+      "constant": false,
+      "distinct": 182,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "MntSweetProducts",
+      "constant": false,
+      "distinct": 177,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "MntGoldProds",
+      "constant": false,
+      "distinct": 213,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "NumDealsPurchases",
+      "constant": false,
+      "distinct": 15,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "NumWebPurchases",
+      "constant": false,
+      "distinct": 15,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "NumCatalogPurchases",
+      "constant": false,
+      "distinct": 14,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "NumStorePurchases",
+      "constant": false,
+      "distinct": 14,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "NumWebVisitsMonth",
+      "constant": false,
+      "distinct": 16,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "AcceptedCmp3",
+      "constant": false,
+      "distinct": 2,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "AcceptedCmp4",
+      "constant": false,
+      "distinct": 2,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "AcceptedCmp5",
+      "constant": false,
+      "distinct": 2,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "AcceptedCmp1",
+      "constant": false,
+      "distinct": 2,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "AcceptedCmp2",
+      "constant": false,
+      "distinct": 2,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Complain",
+      "constant": false,
+      "distinct": 2,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Z_CostContact",
+      "constant": true,
+      "distinct": 1,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Z_Revenue",
+      "constant": true,
+      "distinct": 1,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    },
+    {
+      "column": "Response",
+      "constant": false,
+      "distinct": 2,
+      "dtype": "int64",
+      "missing": 0,
+      "negative": 0
+    }
+  ],
+  "conflicting_feature_groups": 19,
+  "conflicting_feature_rows": 40,
+  "dt_max": "2014-06-29",
+  "dt_min": "2012-07-30",
+  "duplicate_ids": 0,
+  "education_counts": {
+    "2n Cycle": 203,
+    "Basic": 54,
+    "Graduation": 1127,
+    "Master": 370,
+    "PhD": 486
+  },
+  "feature_duplicate_extra_rows": 201,
+  "feature_duplicate_groups": 193,
+  "feature_duplicate_rows": 394,
+  "income_max": 666666.0,
+  "income_median": 51381.5,
+  "income_min": 1730.0,
+  "marital_counts": {
+    "Absurd": 2,
+    "Alone": 3,
+    "Divorced": 232,
+    "Married": 864,
+    "Single": 480,
+    "Together": 580,
+    "Widow": 77,
+    "YOLO": 2
+  },
+  "missing_income_responders": 1,
+  "missing_income_rows": 24,
+  "outlier_sensitivity": [
+    {
+      "age_over_90": 3,
+      "denominator_after_income_drop": 2216,
+      "fraction": 0.0018050541516245488,
+      "income_over_200000": 1,
+      "removed": 4,
+      "year": 2014
+    },
+    {
+      "age_over_90": 3,
+      "denominator_after_income_drop": 2216,
+      "fraction": 0.0018050541516245488,
+      "income_over_200000": 1,
+      "removed": 4,
+      "year": 2026
+    },
+    {
+      "age_over_90": 109,
+      "denominator_after_income_drop": 2216,
+      "fraction": 0.04963898916967509,
+      "income_over_200000": 1,
+      "removed": 110,
+      "year": 2040
+    },
+    {
+      "age_over_90": 562,
+      "denominator_after_income_drop": 2216,
+      "fraction": 0.25406137184115524,
+      "income_over_200000": 1,
+      "removed": 563,
+      "year": 2050
+    }
+  ],
+  "prevalence": 0.14910714285714285,
+  "rows": 2240,
+  "rule_prior_any": 463,
+  "rule_prior_any_capture": 0.562874251497006,
+  "rule_prior_any_responders": 188,
+  "rule_prior_any_response_rate": 0.4060475161987041,
+  "target_counts": {
+    "0": 1906,
+    "1": 334
+  }
+}
